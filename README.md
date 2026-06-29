@@ -1,6 +1,6 @@
 # 🌾 SeedSense — RAG-Powered Agricultural Assistant
 
-> Conversational AI assistant for seed distributors and farmers in Andhra Pradesh, built with Retrieval-Augmented Generation (RAG) using FAISS vector search and Mistral-7B LLM.
+> Conversational AI assistant for seed distributors and farmers in Andhra Pradesh, built with Retrieval-Augmented Generation (RAG) using FAISS vector search and and Llama-3.1-8B-Instruct via Groq.
 
 ## Motivation
 
@@ -16,9 +16,9 @@ SeedSense puts all of that knowledge into a conversational interface. Ask it any
 ├──────────────────┬──────────────────┬───────────────────────┤
 │   Knowledge Base │   Vector Store   │     LLM Generation    │
 │                  │                  │                       │
-│  15 curated docs │  FAISS IndexFlatIP│  Mistral-7B-Instruct  │
+│  15 curated docs │  FAISS IndexFlatIP│ Llama-3.1-8B-Instruct│
 │  Seed varieties  │  all-MiniLM-L6-v2│  via HuggingFace API  │
-│  Seasonal guides │  cosine similarity│  chat_completion      │
+│  Seasonal guides │  cosine similarity│  Groq provider      │
 │  District maps   │  top-k retrieval │  temperature=0.3      │
 │  Pricing guides  │                  │                       │
 └──────────────────┴──────────────────┴───────────────────────┘
@@ -39,7 +39,7 @@ SeedSense puts all of that knowledge into a conversational interface. Ask it any
 - **15 curated knowledge documents** covering 12 seed SKUs, seasonal calendars, district guides, storage guidelines, and common farmer Q&A
 - **FAISS vector search** with cosine similarity for fast, accurate document retrieval
 - **Sentence transformer embeddings** (all-MiniLM-L6-v2) for semantic understanding
-- **Mistral-7B-Instruct** via HuggingFace Inference API for natural language generation
+- **Llama-3.1-8B-Instruct** via HuggingFace Inference API with Groq provider for natural language generation
 - **Source citations** with relevance scores shown for every answer
 - **FastAPI backend** with `/query`, `/documents`, `/health`, `/rebuild-index` endpoints
 - **Streamlit chat interface** with sample questions, chat history, and document retrieval slider
@@ -107,7 +107,7 @@ streamlit run frontend/app.py
 
 - **Embeddings**: sentence-transformers/all-MiniLM-L6-v2
 - **Vector Store**: FAISS (IndexFlatIP with L2 normalization)
-- **LLM**: Mistral-7B-Instruct via HuggingFace Inference API
+- **LLM: Llama-3.1-8B-Instruct via HuggingFace Inference API (Groq provider)
 - **Framework**: LangChain, FastAPI, Streamlit
 - **Language**: Python 3.11
 
@@ -143,5 +143,5 @@ seedsense/
 1. **Ingestion**: 15 documents converted to text, embedded with all-MiniLM-L6-v2 (384-dim vectors)
 2. **Indexing**: FAISS IndexFlatIP with L2 normalization for cosine similarity
 3. **Retrieval**: Top-k documents retrieved for each query (k configurable, default 3)
-4. **Generation**: Retrieved context + query sent to Mistral-7B via HuggingFace chat_completion
+4. **Generation**: Retrieved context + query sent to Llama-3.1-8B-Instruct via HuggingFace Groq provider
 5. **Response**: Answer + source titles + relevance scores returned to user
